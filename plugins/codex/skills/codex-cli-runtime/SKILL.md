@@ -33,6 +33,7 @@ Command selection:
 - `--resume`: always use `task --resume-last`, even if the request text is ambiguous.
 - `--fresh`: always use a fresh `task` run, even if the request sounds like a follow-up.
 - `--effort`: accepted values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`.
+- Read-only tasks are ephemeral by default, including Wayfinder plan reviews. Use `--persist` only when the user needs to resume a read-only task later. Forward an explicit `--persist` flag to `task` and strip it from the prompt. Write tasks remain persistent.
 - `task --resume-last`: internal helper for "keep going", "resume", "apply the top fix", or "dig deeper" after a previous rescue run.
 
 Safety rules:

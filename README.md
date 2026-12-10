@@ -287,7 +287,7 @@ Check out the Codex docs for more [configuration options](https://developers.ope
 
 ### Moving The Work Over To Codex
 
-Delegated tasks and any [stop gate](#what-does-the-review-gate-do) run can also be directly resumed inside Codex by running `codex resume` either with the specific session ID you received from running `/codex:result` or `/codex:status` or by selecting it from the list.
+Write-capable delegated tasks can be resumed inside Codex using the session ID shown by `/codex:result` or `/codex:status`. Read-only `task` runs (including Wayfinder plan reviews), built-in reviews, adversarial reviews, and stop-gate reviews use ephemeral threads and do not accumulate in chat history. Their results remain available through Companion’s job output. For a read-only task that needs a resumable thread, pass `task --persist`. `--resume-last` skips ephemeral jobs.
 
 This way you can review the Codex work or continue the work there.
 
@@ -318,3 +318,7 @@ Yes. If you already use Codex, the plugin picks up the same [configuration](#com
 Yes. Because the plugin uses your local Codex CLI, your existing sign-in method and config still apply.
 
 If you need to point the built-in OpenAI provider at a different endpoint, set `openai_base_url` in your [Codex config](https://developers.openai.com/codex/config-advanced/#config-and-state-locations).
+
+### Background runtime cleanup
+
+The shared app server exits after five seconds with no connected clients. Connected reviews and background workers keep it alive until they disconnect. This also cleans up when a worker exits unexpectedly or Claude Code misses its SessionEnd hook. The next command starts a new server as needed.

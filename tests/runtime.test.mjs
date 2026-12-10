@@ -488,7 +488,7 @@ test("task --resume-last resumes the latest persisted task thread", () => {
   run("git", ["add", "README.md"], { cwd: repo });
   run("git", ["commit", "-m", "init"], { cwd: repo });
 
-  const firstRun = run("node", [SCRIPT, "task", "initial task"], {
+  const firstRun = run("node", [SCRIPT, "task", "--persist", "initial task"], {
     cwd: repo,
     env: buildEnv(binDir)
   });
@@ -589,7 +589,7 @@ test("task --resume-last does not resume a task from another Claude session", ()
     CODEX_COMPANION_SESSION_ID: "sess-current"
   };
 
-  const firstRun = run("node", [SCRIPT, "task", "initial task"], {
+  const firstRun = run("node", [SCRIPT, "task", "--persist", "initial task"], {
     cwd: repo,
     env: otherEnv
   });
@@ -726,7 +726,7 @@ test("task --resume acts like --resume-last without leaking the flag into the pr
   run("git", ["add", "README.md"], { cwd: repo });
   run("git", ["commit", "-m", "init"], { cwd: repo });
 
-  const firstRun = run("node", [SCRIPT, "task", "initial task"], {
+  const firstRun = run("node", [SCRIPT, "task", "--persist", "initial task"], {
     cwd: repo,
     env: buildEnv(binDir)
   });
