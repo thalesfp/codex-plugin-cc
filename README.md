@@ -1,5 +1,7 @@
 # Codex plugin for Claude Code
 
+This is a personal fork of [OpenAI’s Codex plugin](https://github.com/openai/codex-plugin-cc), maintained by thalesfp. Version 1.0.7 adds ephemeral read-only tasks and automatic idle-server cleanup for workflows such as Wayfinder.
+
 Use Codex from inside Claude Code for code reviews or to delegate tasks to Codex.
 
 This plugin is for Claude Code users who want an easy way to start using Codex from the workflow
@@ -21,16 +23,18 @@ they already have.
 
 ## Install
 
+If the upstream `codex@openai-codex` plugin is enabled, disable it before enabling this fork so both copies do not register the same commands and hooks.
+
 Add the marketplace in Claude Code:
 
 ```bash
-/plugin marketplace add openai/codex-plugin-cc
+/plugin marketplace add thalesfp/codex-plugin-cc
 ```
 
 Install the plugin:
 
 ```bash
-/plugin install codex@openai-codex
+/plugin install codex@thales-codex
 ```
 
 Reload plugins:

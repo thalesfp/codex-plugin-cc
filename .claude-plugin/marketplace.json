@@ -1,17 +1,17 @@
 {
-  "name": "openai-codex",
+  "name": "thales-codex",
   "owner": {
-    "name": "OpenAI"
+    "name": "thalesfp"
   },
   "metadata": {
-    "description": "Codex plugins to use in Claude Code for delegation and code review.",
-    "version": "1.0.6"
+    "description": "Personal fork of the Codex Claude Code plugin with ephemeral reviews and idle-server cleanup.",
+    "version": "1.0.7"
   },
   "plugins": [
     {
       "name": "codex",
       "description": "Use Codex from Claude Code to review code or delegate tasks.",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "author": {
         "name": "OpenAI"
       },
